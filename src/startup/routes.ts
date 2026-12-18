@@ -2,6 +2,7 @@ import express, { Router } from 'express';
 import morgan from 'morgan';
 import { protect } from '../infras/http/middlewares/authMiddleware';
 import { IContainer } from './container';
+import analysisRoutes from '../../src/app/module/analysis/routes/analysis.routes';
 
 export async function createRoutes(container: IContainer): Promise<Router> {
   const router = express.Router();
@@ -14,6 +15,9 @@ export async function createRoutes(container: IContainer): Promise<Router> {
 
   // ============ Public Routes ============
   router.post('/api/v1/ecrTrans/login', (req, res) => authController.login(req, res));
+
+  // ============ Analysis Routes ============
+  router.use('/api/v1/ecrTrans/analysis', analysisRoutes);
 
   // ============ Protected Routes ============
   router.use(protect);
@@ -70,7 +74,6 @@ router.post('/api/v1/ecrTrans/defects', (req, res) => defectController.createDef
 router.get('/api/v1/ecrTrans/defects', (req, res) => defectController.getDefects(req, res));
 router.get('/api/v1/ecrTrans/defects/stats/:projectId', (req, res) => defectController.getDefectStats(req, res));
 router.put('/api/v1/ecrTrans/defects/:id', (req, res) => defectController.updateDefect(req, res));
-
 
 return router;
 }
